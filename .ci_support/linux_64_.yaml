@@ -28,6 +28,8 @@ giflib:
 - '6'
 lcms2:
 - '2'
+libcups:
+- '2.4'
 libjpeg_turbo:
 - '3'
 libpng:
