@@ -18,10 +18,8 @@ context:
   # only combinations are {osx, win} x {x64, arm64}
   zulu_os: ${{ "macosx" if osx else "win" }}
   zulu_arch: ${{ "x64" if x86_64 else "aarch64" }}
-  zulu_hash: ${{ "a35898f7c8ce88eaf7cd30630ad2db9e9ea1c59d8853b774c4e3271d35ae318a" if (osx and x86_64) else
-                 "31bff5d3b423d582f1941ec37f8e6a21b297852ef561cd60bb316d8b20ac2f0c" if (osx and arm64) else
-                 "f5424ea36f832aa28a0441a57ffb1dfe2cd3d903802c0a36d22576b1acc430ec" if (win and x86_64) else
-                 "699459a58243a296af0d6beb03e03a58e4a3706f27ac5abd96256f0858a704b2" }}
+  zulu_hash: ${{ "a35898f7c8ce88eaf7cd30630ad2db9e9ea1c59d8853b774c4e3271d35ae318a" if (osx and x86_64) else "31bff5d3b423d582f1941ec37f8e6a21b297852ef561cd60bb316d8b20ac2f0c" if (osx and arm64) else "f5424ea36f832aa28a0441a57ffb1dfe2cd3d903802c0a36d22576b1acc430ec" if (win and x86_64) else 
+    "699459a58243a296af0d6beb03e03a58e4a3706f27ac5abd96256f0858a704b2" }}
 
 recipe:
   name: openjdk
@@ -43,7 +41,7 @@ source:
         sha256: ${{ zulu_hash }}
 
 build:
-  number: 1
+  number: 28
 
 outputs:
   - package:
