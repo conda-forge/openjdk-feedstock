@@ -18,9 +18,7 @@ context:
   # only combinations are {osx-64, osx-arm64, win-64}
   zulu_os: ${{ "macosx" if osx else "win" }}
   zulu_arch: ${{ "x64" if x86_64 else "aarch64" }}
-  zulu_hash: ${{ "ed0f0a8addc88b444e72360abebb27d29d09cf500f6a52d96d2246fe4d946f0a" if (osx and x86_64) else
-                 "99d6abacd5b1589838442957294701eed77d70bf50a7cb71084ddb4fa89a1638" if (osx and arm64) else
-                 "0d31b8bee79e662ba51093a1adf1fe8f5ffe80cfb47e7a81cb4b938653dda302" }}
+  zulu_hash: ${{ "ed0f0a8addc88b444e72360abebb27d29d09cf500f6a52d96d2246fe4d946f0a" if (osx and x86_64) else "99d6abacd5b1589838442957294701eed77d70bf50a7cb71084ddb4fa89a1638" if (osx and arm64) else "0d31b8bee79e662ba51093a1adf1fe8f5ffe80cfb47e7a81cb4b938653dda302" }}
 
 recipe:
   name: openjdk
@@ -44,7 +42,7 @@ source:
         sha256: ${{ zulu_hash }}
 
 build:
-  number: 0
+  number: 12
   # feel free to debug this if you care about ppc on java11
   skip: ppc64le
 
@@ -124,11 +122,11 @@ outputs:
       run:
         - if: linux
           then:
-          - xorg-libx11
-          - xorg-libxext
-          - xorg-libxi
-          - xorg-libxrender
-          - xorg-libxtst
+            - xorg-libx11
+            - xorg-libxext
+            - xorg-libxi
+            - xorg-libxrender
+            - xorg-libxtst
       ignore_run_exports:
         by_name:
           # the produced artefacts still need libc++.*.dylib on osx,
